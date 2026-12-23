@@ -56,3 +56,15 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -RuntimeOn
 - [Basalt](https://github.com/jesdga95/basalt) 提供推理框架。参见 [MIT 许可](engine/LICENSE) 和 [第三方声明](engine/THIRD_PARTY_LICENSES)。本包提供冻结的 Windows 二进制和 Python 服务源码，不含完整 CUDA 编译工程。定制涉及 CPU 专家路径、L0 异步 PLE 与显存规划。
 - [NVFP4 基础包](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) 与 [Unsloth Q8_0 表](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) 按各自条款使用。固定版本和 SHA-256 见 [基础清单](Configs/basalt_manifest.json) 和 [表下载脚本](Scripts/Fetch-PLE8.py)。
 - [安装脚本](Install.ps1) 从官方发布下载 uv 和 llama.cpp 分发的 CUDA 运行库，校验 SHA-256。无需安装完整 CUDA Toolkit。
+
+## 本地复现记录
+
+使用已有原始权重重新合包，逐张量校验通过。合包 SHA-256 与参考机日用模型一致。
+
+~~~text
+C0CD8C6BF9D9C6A7C5B6080036EC55D03543DDDA7F36F641A45398CF4886E5FD
+~~~
+
+从 Git 导出到独立目录，使用已校验的下载缓存和重建模型，在临时端口运行 Test.cmd 对应的测试。文字题返回 42，动态视觉识别随机六位数字正确。服务端记录的生成速度分别为 88.7 和 107.3 tok/s，生成长度为 56 和 111 token。该测试检查基本功能，未覆盖从公网完整下载权重、其他硬件和 128K 满窗推理。
+
+随包的 basalt-vision.exe 来自 Basalt 0.10.0 Windows x64，供 CPU 视觉路径使用。本次图像验证使用 dynamic 模式。

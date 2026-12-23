@@ -55,3 +55,4 @@ print('Model ready:', out)
 
 
 run('Scripts/PLE8-run.py', '--check')
+check(out, 'c0cd8c6bf9d9c6a7c5b6080036ec55d03543ddda7f36f641a45398cf4886e5fd')
