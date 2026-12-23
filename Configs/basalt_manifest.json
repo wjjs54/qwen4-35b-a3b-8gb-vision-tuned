@@ -1,0 +1,15 @@
+{
+  "release": "v0.10.0",
+  "archive": "basalt-v0.10.0-windows-x64.zip",
+  "sha256": "4b73a23ae413702caa71bf60c27fcbc089a5cdb1756b135b4dc9d1ab848a19b6",
+  "exe_sha256": "b3b6e948514c869d5a371e83a6c89db24ffaf726bd81bbb004ce72ee990db614",
+  "packs": {
+    "nvfp4": {
+      "repo": "jesdga/Qwen4-35B-A3B-Basalt",
+      "revision": "fde27ca96fb02865c677d689a453ae23e826ddfb",
+      "filename": "Qwen4-35B-A3B-NVFP4.basalt",
+      "bytes": 34384266513,
+      "sha256": "09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0"
+    }
+  }
+}

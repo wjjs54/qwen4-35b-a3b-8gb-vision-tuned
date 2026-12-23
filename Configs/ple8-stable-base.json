@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18745,
+    "request-lines": true
+  },
+  "models": [
+    {
+      "alias": "Qwen4-Agent-Stable-128K",
+      "model": "Models/Basalt/fde27ca9/Qwen4-35B-A3B-NVFP4.basalt",
+      "vision": "off",
+      "max-running": 1,
+      "idle-unload": 300,
+      "fit-max-tokens": true,
+      "kv": "int8",
+      "max-context": 131072,
+      "ple-io": "direct",
+      "drafter": "mtp",
+      "spec": 8,
+      "expert-cache": "auto",
+      "vram-reserve-mib": 256,
+      "ram-reserve-mib": 2048,
+      "pool-workers": 18,
+      "pool-affinity": "all",
+      "prefill-cpu-share": 0.55,
+      "short-read": 256,
+      "stall-seconds": 60,
+      "temperature": 0.0,
+      "adapt-every": 1,
+      "adapt-swaps": 32,
+      "adapt-decay": 0.85,
+      "thinking-loop-tokens": 64,
+      "thinking-max-codeblocks": 8,
+      "prefill": "auto:16384",
+      "resident-experts": true,
+      "resident-budget-gib": 13,
+      "kv-resident": 20480,
+      "prompt-cache": 6,
+      "checkpoint-pool-mib": 512,
+      "conversation-cache-mib": 1536,
+      "conversation-cache-min-free-mib": 2048,
+      "conversation-cache-eviction": "value",
+      "expert-profile": "Data/expert_profiles/NVX_Window.prof"
+    }
+  ]
+}
